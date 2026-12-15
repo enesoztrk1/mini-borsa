@@ -1,0 +1,29 @@
+# .NET derleme çıktıları
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+
+# Node / React (panel)
+node_modules/
+panel/dist/
+panel/.vite/
+
+# Ortam değişkenleri ve gizli dosyalar
+.env
+.env.*
+accounts.csv
+
+# Log, veri ve kayıt dosyaları
+*.log
+*.jsonl
+data/
+logs/
+out/
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
