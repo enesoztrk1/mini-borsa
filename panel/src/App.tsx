@@ -1,35 +1,12 @@
-import { useEffect, useState } from "react";
-import OrderBook from "./OrderBook";
-import { mockSnapshot } from "./mockData";
-import type { BookSnapshot } from "./types";
+// Emir defteri ekranını içeri alıyoruz
+import { OrderBookScreen } from "./components/OrderBookScreen";
+// Kullanılacak veri kaynağı (şimdilik sahte veri)
+import { currentDataSource } from "./data/currentDataSource";
 
+// Uygulamanın ana bileşeni
 function App() {
-  const [snapshot, setSnapshot] = useState<BookSnapshot>(mockSnapshot);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSnapshot((old) => ({
-        ...old,
-        sequence: old.sequence + 1,
-        bids: old.bids.map((level) => ({
-          ...level,
-          quantity: Math.max(
-            1,
-            level.quantity + Math.floor(Math.random() * 101) - 50
-          ),
-        })),
-      }));
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div>
-      <h1>Borsa Paneli</h1>
-      <OrderBook snapshot={snapshot} />
-    </div>
-  );
+  return <OrderBookScreen dataSource={currentDataSource} />;
 }
 
+// main.tsx kullanabilsin diye dışarı açıyoruz
 export default App;
