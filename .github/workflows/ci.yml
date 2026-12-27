@@ -1,0 +1,25 @@
+name: .NET CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore MiniBorsa.sln
+
+      - name: Build
+        run: dotnet build MiniBorsa.sln --no-restore
+
+      - name: Test
+        run: dotnet test MiniBorsa.sln --no-build --no-restore
